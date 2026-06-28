@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FourSteps Library - Скачать моды</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-area">
+                <div class="logo-icon">FS</div>
+                <div class="logo-text">FourSteps <span>Library</span></div>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Обзор</a>
+                <a href="#">Моды</a>
+                <a href="#">Сборки</a>
+                <a href="#">Сообщество</a>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск модов...">
+                <button type="button">🔍</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ БЛОК -->
+    <main class="main-content">
+        <div class="container">
+            <div class="discover-header">
+                <div>
+                    <h1>Откройте для себя моды</h1>
+                    <p>Тысячи модов для Minecraft — в темной теме</p>
+                </div>
+                <button class="btn-primary" id="emptyActionBtn">Загрузить больше</button>
+            </div>
+
+            <div class="filter-bar">
+                <span>Фильтры:</span>
+                <span class="filter-tag active">Все</span>
+                <span class="filter-tag">Популярные</span>
+                <span class="filter-tag">Недавние</span>
+                <span class="filter-tag">Оптимизация</span>
+                <span class="filter-tag">Библиотеки</span>
+            </div>
+
+            <div class="placeholder-container" id="placeholderBlock">
+                <div class="placeholder-icon">🧩</div>
+                <h2>Здесь пока нет модов</h2>
+                <p>
+                    Мы работаем над наполнением библиотеки. Совсем скоро здесь появятся
+                    самые интересные и полезные моды для Minecraft.
+                </p>
+                <div>
+                    <button class="btn-primary" id="notifyBtn">Сообщить, когда появятся</button>
+                    <button class="btn-outline" id="refreshPlaceholderBtn">Обновить</button>
+                </div>
+                <div class="sub-message">
+                    ⚡ Следите за обновлениями — <span>FourSteps Library</span> станет вашим главным источником модов
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3 class="footer-heading">FourSteps Library</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#" data-modal="about">О нас</a></li>
+                        <li><a href="#" data-modal="news">Новости</a></li>
+                        <li><a href="#" data-modal="changelog">История изменений</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-heading">Юридическая информация</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="#" data-modal="content-rules">Правила контента</a></li>
+                        <li><a href="#" data-modal="terms">Условия использования</a></li>
+                        <li><a href="#" data-modal="privacy">Политика конфиденциальности</a></li>
+                        <li><a href="#" data-modal="security">Уведомление о безопасности</a></li>
+                        <li><a href="#" data-modal="copyright">Политика авторских прав и DMCA</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-disclaimer">
+                    НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ СЕРВИСОМ MINECRAFT. НЕ ОДОБРЕНО И НЕ СВЯЗАНО С MOJANG ИЛИ MICROSOFT.
+                </p>
+                <div class="footer-bottom-links">
+                    <a href="#" data-modal="privacy">Политика конфиденциальности</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== МОДАЛЬНЫЕ ОКНА ===== -->
+
+    <!-- 1. Политика конфиденциальности -->
+    <div class="modal-overlay" id="modal-privacy">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔒 Политика конфиденциальности</h2>
+                <button class="modal-close-btn" data-close="modal-privacy">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section>
+                    <h3>1. Общие положения</h3>
+                    <p>Настоящая Политика конфиденциальности регулирует порядок сбора, хранения, обработки и использования персональных данных пользователей сайта FourSteps Library (далее — «Сайт»). Используя Сайт, вы даете согласие на обработку ваших данных в соответствии с данной политикой.</p>
+                </section>
+                <section>
+                    <h3>2. Какие данные мы собираем</h3>
+                    <ul>
+                        <li><strong>Технические данные:</strong> IP-адрес, тип браузера, версия ОС, экранное разрешение, языковые настройки.</li>
+                        <li><strong>Cookies:</strong> Мы используем cookies для улучшения работы сайта и аналитики. Вы можете отключить cookies в настройках браузера.</li>
+                        <li><strong>Данные, предоставленные вами:</strong> Имя, email (если вы оставляете комментарии или подписываетесь на уведомления).</li>
+                        <li><strong>Данные о взаимодействии:</strong> Какие страницы вы посещаете, какие моды ищете, время проведенное на сайте.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>3. Как мы используем ваши данные</h3>
+                    <ul>
+                        <li>Для улучшения работы сайта и персонализации контента.</li>
+                        <li>Для отправки уведомлений о новых модах и обновлениях (если вы подписались).</li>
+                        <li>Для аналитики и статистики посещаемости.</li>
+                        <li>Для обеспечения безопасности и предотвращения мошенничества.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>4. Передача данных третьим лицам</h3>
+                    <p>Мы не передаем ваши персональные данные третьим лицам, за исключением случаев, предусмотренных законодательством. Мы используем надежные сервисы аналитики (например, Google Analytics), которые могут обрабатывать данные в обезличенном виде.</p>
+                </section>
+                <section>
+                    <h3>5. Хранение и защита данных</h3>
+                    <p>Мы принимаем все необходимые меры для защиты ваших данных от несанкционированного доступа, изменения, раскрытия или уничтожения. Данные хранятся на защищенных серверах в течение срока, необходимого для достижения целей их обработки.</p>
+                </section>
+                <section>
+                    <h3>6. Ваши права</h3>
+                    <ul>
+                        <li>Право на доступ к своим данным.</li>
+                        <li>Право на исправление неточных данных.</li>
+                        <li>Право на удаление данных («право быть забытым»).</li>
+                        <li>Право на ограничение обработки данных.</li>
+                        <li>Право на отзыв согласия в любой момент.</li>
+                    </ul>
+                    <p>Для реализации этих прав свяжитесь с нами по адресу: <strong>privacy@foursteps.com</strong></p>
+                </section>
+                <section>
+                    <h3>7. Изменения в политике</h3>
+                    <p>Мы можем периодически обновлять данную Политику конфиденциальности. О всех изменениях мы будем уведомлять вас через публикацию новой версии на этой странице. Рекомендуем периодически проверять эту страницу для ознакомления с актуальной версией.</p>
+                    <p class="last-updated">Последнее обновление: <span>28 июня 2026 г.</span></p>
+                </section>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" data-accept="modal-privacy">Принять</button>
+                <button class="btn-outline" data-close="modal-privacy">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Правила контента -->
+    <div class="modal-overlay" id="modal-content-rules">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Правила контента</h2>
+                <button class="modal-close-btn" data-close="modal-content-rules">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section>
+                    <h3>1. Общие принципы</h3>
+                    <p>На сайте FourSteps Library мы стремимся создать безопасное и дружелюбное сообщество. Все пользователи обязаны соблюдать настоящие Правила контента.</p>
+                </section>
+                <section>
+                    <h3>2. Запрещенный контент</h3>
+                    <ul>
+                        <li><strong>Незаконный контент:</strong> Запрещена публикация материалов, нарушающих законодательство РФ и других стран.</li>
+                        <li><strong>Оскорбительный контент:</strong> Запрещены угрозы, клевета, дискриминация и разжигание ненависти.</li>
+                        <li><strong>Вредоносное ПО:</strong> Запрещена публикация модов, содержащих вирусы, трояны или любой вредоносный код.</li>
+                        <li><strong>Пиратский контент:</strong> Запрещена публикация материалов, нарушающих авторские права.</li>
+                        <li><strong>Спам и реклама:</strong> Запрещено размещение нежелательной рекламы и спама.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>3. Модерация</h3>
+                    <p>Администрация оставляет за собой право модерировать любой контент, размещенный на сайте. В случае нарушения правил, контент может быть удален без предварительного уведомления.</p>
+                </section>
+                <section>
+                    <h3>4. Санкции</h3>
+                    <ul>
+                        <li><strong>Предупреждение:</strong> За незначительные нарушения пользователь получает предупреждение.</li>
+                        <li><strong>Временная блокировка:</strong> За повторные или серьезные нарушения доступ к сайту может быть ограничен.</li>
+                        <li><strong>Перманентная блокировка:</strong> В случае грубых нарушений или использования вредоносного ПО аккаунт будет заблокирован навсегда.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>5. Обратная связь</h3>
+                    <p>Если вы заметили нарушение правил, пожалуйста, сообщите нам через форму обратной связи или по адресу: <strong>moderation@foursteps.com</strong></p>
+                </section>
+                <p class="last-updated">Последнее обновление: <span>28 июня 2026 г.</span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" data-close="modal-content-rules">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Условия использования -->
+    <div class="modal-overlay" id="modal-terms">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📄 Условия использования</h2>
+                <button class="modal-close-btn" data-close="modal-terms">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section>
+                    <h3>1. Принятие условий</h3>
+                    <p>Используя сайт FourSteps Library, вы соглашаетесь с настоящими Условиями использования. Если вы не согласны с каким-либо пунктом, пожалуйста, покиньте сайт.</p>
+                </section>
+                <section>
+                    <h3>2. Права и обязанности пользователей</h3>
+                    <ul>
+                        <li><strong>Регистрация:</strong> Вы можете использовать сайт без регистрации, но некоторые функции могут быть недоступны.</li>
+                        <li><strong>Ответственность:</strong> Вы несете ответственность за все действия, совершенные с вашего аккаунта.</li>
+                        <li><strong>Конфиденциальность:</strong> Вы обязуетесь не передавать свои учетные данные третьим лицам.</li>
+                        <li><strong>Уважение:</strong> Вы обязуетесь уважать права других пользователей и не нарушать их покой.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>3. Интеллектуальная собственность</h3>
+                    <p>Все материалы, размещенные на сайте, включая тексты, изображения, логотипы и код, являются собственностью FourSteps Library или используются по лицензии. Запрещено копирование, распространение или использование материалов без письменного разрешения.</p>
+                </section>
+                <section>
+                    <h3>4. Ограничение ответственности</h3>
+                    <p>FourSteps Library предоставляет моды и другой контент «как есть». Мы не несем ответственности за любые убытки, возникшие в результате использования модов, включая повреждение игровых файлов.</p>
+                </section>
+                <section>
+                    <h3>5. Изменение условий</h3>
+                    <p>Мы оставляем за собой право изменять данные Условия в любое время. Актуальная версия всегда доступна на этой странице. Продолжая использовать сайт после изменений, вы соглашаетесь с новой версией.</p>
+                </section>
+                <section>
+                    <h3>6. Контакты</h3>
+                    <p>По всем вопросам, связанным с Условиями использования, обращайтесь по адресу: <strong>legal@foursteps.com</strong></p>
+                </section>
+                <p class="last-updated">Последнее обновление: <span>28 июня 2026 г.</span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" data-close="modal-terms">Принимаю</button>
+                <button class="btn-outline" data-close="modal-terms">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Уведомление о безопасности -->
+    <div class="modal-overlay" id="modal-security">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛡️ Уведомление о безопасности</h2>
+                <button class="modal-close-btn" data-close="modal-security">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section>
+                    <h3>1. Наша философия безопасности</h3>
+                    <p>Безопасность пользователей является нашим главным приоритетом. Мы постоянно работаем над улучшением защиты данных и предотвращением угроз.</p>
+                </section>
+                <section>
+                    <h3>2. Как мы защищаем ваши данные</h3>
+                    <ul>
+                        <li><strong>Шифрование:</strong> Все данные передаются по защищенному протоколу HTTPS.</li>
+                        <li><strong>Аутентификация:</strong> Используются современные методы проверки подлинности пользователей.</li>
+                        <li><strong>Резервное копирование:</strong> Регулярное создание резервных копий для предотвращения потери данных.</li>
+                        <li><strong>Мониторинг:</strong> Постоянный мониторинг системы для выявления подозрительной активности.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>3. Рекомендации для пользователей</h3>
+                    <ul>
+                        <li>Используйте надежные пароли (минимум 8 символов, включая буквы, цифры и спецсимволы).</li>
+                        <li>Не скачивайте моды из непроверенных источников.</li>
+                        <li>Регулярно обновляйте антивирусное ПО.</li>
+                        <li>Сообщайте о подозрительной активности через форму обратной связи.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>4. Что делать в случае утечки данных</h3>
+                    <p>Если вы подозреваете, что ваши данные могли быть скомпрометированы, немедленно свяжитесь с нами по адресу: <strong>security@foursteps.com</strong>. Мы предпримем все необходимые меры для минимизации последствий.</p>
+                </section>
+                <section>
+                    <h3>5. Обновления безопасности</h3>
+                    <p>Мы регулярно выпускаем обновления для повышения безопасности системы. Рекомендуем всегда использовать актуальную версию сайта и приложений.</p>
+                </section>
+                <p class="last-updated">Последнее обновление: <span>28 июня 2026 г.</span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" data-close="modal-security">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Политика авторских прав и DMCA -->
+    <div class="modal-overlay" id="modal-copyright">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>© Политика авторских прав и DMCA</h2>
+                <button class="modal-close-btn" data-close="modal-copyright">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section>
+                    <h3>1. Уважение авторских прав</h3>
+                    <p>FourSteps Library уважает интеллектуальную собственность других лиц и ожидает того же от своих пользователей. Мы соблюдаем Закон об авторском праве в цифровую эпоху (DMCA) и другие применимые законы.</p>
+                </section>
+                <section>
+                    <h3>2. Защита авторских прав</h3>
+                    <ul>
+                        <li><strong>Моды и контент:</strong> Авторы модов сохраняют все права на свои работы. Мы не претендуем на авторство размещенного контента.</li>
+                        <li><strong>Удаление контента:</strong> По требованию правообладателя мы удаляем контент, нарушающий авторские права.</li>
+                        <li><strong>Ответственность пользователей:</strong> Пользователи несут ответственность за законность размещаемого контента.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>3. Процедура подачи жалобы DMCA</h3>
+                    <p>Если вы считаете, что ваш авторский материал был использован на нашем сайте без разрешения, отправьте жалобу на адрес: <strong>dmca@foursteps.com</strong>. В жалобе укажите:</p>
+                    <ul>
+                        <li>Описание защищенного авторским правом материала.</li>
+                        <li>Ссылку на материал, который нарушает ваши права.</li>
+                        <li>Ваши контактные данные.</li>
+                        <li>Подтверждение того, что вы являетесь правообладателем.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>4. Меры реагирования</h3>
+                    <ul>
+                        <li>После получения жалобы мы проводим проверку в течение 5 рабочих дней.</li>
+                        <li>При подтверждении нарушения материал будет удален или ограничен доступ к нему.</li>
+                        <li>Пользователи, нарушившие авторские права, могут быть заблокированы.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>5. Апелляция</h3>
+                    <p>Если ваш контент был удален по ошибке, вы можете подать апелляцию по адресу: <strong>appeals@foursteps.com</strong> с объяснением причин.</p>
+                </section>
+                <p class="last-updated">Последнее обновление: <span>28 июня 2026 г.</span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" data-close="modal-copyright">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. О нас (ОБНОВЛЕННЫЙ) -->
+    <div class="modal-overlay" id="modal-about">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>ℹ️ О нас</h2>
+                <button class="modal-close-btn" data-close="modal-about">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section>
+                    <h3>Кто мы</h3>
+                    <p><strong>FourSteps Library</strong> — это команда энтузиастов, создавшая платформу для скачивания и обмена модами для Minecraft. Мы стремимся сделать процесс поиска и установки модов максимально простым и безопасным.</p>
+                </section>
+                <section>
+                    <h3>Наша миссия</h3>
+                    <ul>
+                        <li>Предоставить удобный каталог модов для всех версий Minecraft.</li>
+                        <li>Обеспечить безопасность загружаемых файлов.</li>
+                        <li>Поддерживать активное сообщество разработчиков и игроков.</li>
+                        <li>Развивать экосистему моддинга и способствовать творчеству.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Наши ценности</h3>
+                    <ul>
+                        <li><strong>Прозрачность:</strong> Мы открыты к диалогу и честны в своих действиях.</li>
+                        <li><strong>Качество:</strong> Мы тщательно проверяем все моды перед публикацией.</li>
+                        <li><strong>Сообщество:</strong> Мы ценим каждого пользователя и разработчика.</li>
+                        <li><strong>Инновации:</strong> Мы постоянно ищем новые способы улучшить сервис.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Связь с нами</h3>
+                    <p style="display: flex; align-items: center; gap: 12px; font-size: 18px; background: #181818; padding: 12px 20px; border-radius: 12px; border: 1px solid #2a2a2a;">
+                        <span style="font-size: 28px;">📱</span>
+                        <span>Telegram: <strong style="color: #b388ff; font-size: 20px;">@butcher_billy69</strong></span>
+                    </p>
+                    <p style="margin-top: 12px; text-align: center;">
+                        <a href="https://t.me/butcher_billy69" target="_blank" class="btn-primary" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none;">
+                            <span>✈️</span> Написать в Telegram
+                        </a>
+                    </p>
+                </section>
+                <p class="last-updated">Основано: <span>2026 год</span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" data-close="modal-about">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Новости -->
+    <div class="modal-overlay" id="modal-news">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📰 Новости</h2>
+                <button class="modal-close-btn" data-close="modal-news">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section>
+                    <h3>🔥 Последние новости</h3>
+                    <div class="news-item">
+                        <h4>28 июня 2026 — Запуск FourSteps Library!</h4>
+                        <p>Мы рады объявить о запуске нашей платформы! FourSteps Library уже доступен для всех пользователей. В ближайшее время мы добавим первые моды и начнем активно развивать сообщество.</p>
+                    </div>
+                    <div class="news-item">
+                        <h4>25 июня 2026 — Бета-тестирование завершено</h4>
+                        <p>Мы успешно завершили бета-тестирование платформы. Спасибо всем участникам за помощь и ценные отзывы! Мы учли все замечания и исправили найденные ошибки.</p>
+                    </div>
+                    <div class="news-item">
+                        <h4>20 июня 2026 — Анонс платформы</h4>
+                        <p>Мы официально анонсировали FourSteps Library — новую платформу для скачивания модов. Следите за новостями, чтобы не пропустить запуск!</p>
+                    </div>
+                </section>
+                <section>
+                    <h3>📌 Подписка на обновления</h3>
+                    <p>Чтобы быть в курсе всех новостей, подпишитесь на нашу рассылку или следите за обновлениями на сайте.</p>
+                </section>
+                <p class="last-updated">Последнее обновление: <span>28 июня 2026 г.</span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" data-close="modal-news">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. История изменений -->
+    <div class="modal-overlay" id="modal-changelog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📜 История изменений</h2>
+                <button class="modal-close-btn" data-close="modal-changelog">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section>
+                    <h3>Версия 1.0.0 — 28 июня 2026</h3>
+                    <ul>
+                        <li>✅ Первый публичный релиз FourSteps Library.</li>
+                        <li>✅ Базовый интерфейс для поиска модов.</li>
+                        <li>✅ Темная тема оформления.</li>
+                        <li>✅ Поддержка основных фильтров.</li>
+                        <li>✅ Политика конфиденциальности и юридические документы.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Версия 0.9.0 — 25 июня 2026 (Бета)</h3>
+                    <ul>
+                        <li>🔧 Исправлены ошибки в интерфейсе.</li>
+                        <li>🔧 Улучшена производительность.</li>
+                        <li>🔧 Добавлены анимации.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Версия 0.8.0 — 20 июня 2026 (Альфа)</h3>
+                    <ul>
+                        <li>🆕 Создан базовый макет сайта.</li>
+                        <li>🆕 Разработана структура футера.</li>
+                        <li>🆕 Добавлены заглушки для страниц.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Планы на будущее</h3>
+                    <ul>
+                        <li>🚀 Добавление библиотеки модов.</li>
+                        <li>🚀 Система комментариев и рейтингов.</li>
+                        <li>🚀 Личный кабинет пользователя.</li>
+                        <li>🚀 API для разработчиков.</li>
+                    </ul>
+                </section>
+                <p class="last-updated">Текущая версия: <span>1.0.0</span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" data-close="modal-changelog">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
